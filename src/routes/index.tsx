@@ -1,14 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import type { CSSProperties } from "react";
 import { z } from "zod";
 import { NonprofitCard, categoryColor } from "@/components/NonprofitCard";
+import { SearchBar } from "@/components/SearchBar";
+import { SuggestedSection } from "@/components/SuggestedSection";
 import { Button } from "@/components/ui/button";
 import { CATEGORIES, nonprofitsQuery } from "@/lib/nonprofits";
 import { formatUsd, progressPercent } from "@/lib/donation-rules";
+import { matchesQuery } from "@/lib/suggestions";
+import { upvoteCountsQuery } from "@/lib/upvotes";
 
 export const Route = createFileRoute("/")({
-  validateSearch: z.object({ category: z.string().optional() }),
+  validateSearch: z.object({ category: z.string().optional(), q: z.string().optional() }),
   loader: ({ context }) => context.queryClient.ensureQueryData(nonprofitsQuery()),
   head: () => ({
     meta: [
@@ -47,8 +51,10 @@ function Gauge({ raised, goal }: { raised: number; goal: number }) {
 
 function Home() {
   const { data } = useSuspenseQuery(nonprofitsQuery());
-  const { category } = Route.useSearch();
-  const list = category ? data.filter((o) => o.category === category) : data;
+  const { category, q } = Route.useSearch();
+  const upvotes = useQuery(upvoteCountsQuery()).data ?? {};
+  const query = q ?? "";
+  const list = data.filter((o) => (!category || o.category === category) && matchesQuery(o, query));
   const raised = data.reduce((s, o) => s + o.raised_cents, 0);
   const goal = data.reduce((s, o) => s + o.goal_cents, 0);
 
@@ -64,8 +70,10 @@ function Home() {
             <p className="mt-8 max-w-[34rem] text-lg leading-relaxed text-white/85">
               Nonprofits tell you what they need and how much. You pick who to fund and give directly. Every tile fills up as donations arrive.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 focus-visible:ring-white focus-visible:ring-offset-primary"><a href="#browse">Find a cause</a></Button>
+            <div className="mt-8">
+              <SearchBar query={query} category={category} tone="hero" id="hero-search" />
+            </div>
+            <div className="mt-4">
               <Button asChild size="lg" variant="outline" className="border-white/60 bg-transparent text-white hover:border-white hover:bg-white/10 hover:text-white focus-visible:ring-white focus-visible:ring-offset-primary"><Link to="/auth">List your nonprofit</Link></Button>
             </div>
           </div>
@@ -105,13 +113,15 @@ function Home() {
         </ol>
       </section>
 
+      <SuggestedSection list={data} upvotes={upvotes} />
+
       <section id="browse" className="mx-auto max-w-6xl scroll-mt-6 px-6 pt-14 md:pt-16">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-          <h2 className="text-3xl md:text-4xl">Browse nonprofits</h2>
+          <h2 className="text-3xl md:text-4xl">{query ? `Results for "${query}"` : "Browse nonprofits"}</h2>
           <nav aria-label="Filter by cause" className="flex flex-wrap gap-2">
             <Link
               to="/"
-              search={{}}
+              search={{ ...(query && { q: query }) }}
               aria-current={!category ? "true" : undefined}
               className="rounded-full border border-input bg-card px-4 py-1.5 text-sm font-medium hover:border-primary aria-[current=true]:border-foreground aria-[current=true]:bg-foreground aria-[current=true]:text-background"
             >
@@ -121,7 +131,7 @@ function Home() {
               <Link
                 key={c}
                 to="/"
-                search={{ category: c }}
+                search={{ category: c, ...(query && { q: query }) }}
                 aria-current={category === c ? "true" : undefined}
                 className="inline-flex items-center gap-2 rounded-full border border-input bg-card px-4 py-1.5 text-sm font-medium hover:border-primary aria-[current=true]:border-foreground aria-[current=true]:bg-foreground aria-[current=true]:text-background"
               >
@@ -132,15 +142,17 @@ function Home() {
           </nav>
         </div>
 
+        <div className="mb-6"><SearchBar query={query} category={category} id="browse-search" /></div>
+
         {list.length === 0 ? (
           <div className="rounded-[1.75rem] border-2 border-dashed border-input p-12">
-            <p className="font-display text-2xl font-extrabold">{category ? `No ${category.toLowerCase()} nonprofits yet.` : "No nonprofits yet."}</p>
-            <p className="mt-2 max-w-md text-muted-foreground">Run a nonprofit? Publish your profile and set a goal. It takes a few minutes.</p>
+            <p className="font-display text-2xl font-extrabold">{query ? `Nothing matches "${query}".` : category ? `No ${category.toLowerCase()} nonprofits yet.` : "No nonprofits yet."}</p>
+            <p className="mt-2 max-w-md text-muted-foreground">{query ? "Try a shorter search, a cause like Hunger, or a nearby city." : "Run a nonprofit? Publish your profile and set a goal. It takes a few minutes."}</p>
             <Button asChild className="mt-6"><Link to="/auth">List your nonprofit</Link></Button>
           </div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((o, i) => <NonprofitCard key={o.id} index={i} {...o} />)}
+            {list.map((o, i) => <NonprofitCard key={o.id} index={i} upvotes={upvotes[o.id] ?? 0} {...o} />)}
           </div>
         )}
       </section>

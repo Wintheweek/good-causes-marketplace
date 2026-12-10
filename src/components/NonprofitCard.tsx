@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { ArrowBigUp } from "lucide-react";
 import type { CSSProperties } from "react";
 import { formatUsd, progressPercent } from "@/lib/donation-rules";
 
@@ -7,6 +8,8 @@ type Props = {
   image_url: string | null; goal_cents: number; raised_cents: number; donor_count: number;
   /** Position in the grid, used to stagger the one-time fill animation. */
   index?: number;
+  /** How many people have upvoted this nonprofit. */
+  upvotes?: number;
 };
 
 const CATEGORY_COLOR: Record<string, string> = {
@@ -33,7 +36,7 @@ export function CategoryChip({ category, className = "" }: { category: string; c
   );
 }
 
-export function NonprofitCard({ index = 0, ...o }: Props) {
+export function NonprofitCard({ index = 0, upvotes = 0, ...o }: Props) {
   const pct = progressPercent(o.raised_cents, o.goal_cents);
   const fillStyle = { "--fill": pct, "--fill-delay": `${Math.min(index, 8) * 70}ms` } as CSSProperties;
 
@@ -50,6 +53,12 @@ export function NonprofitCard({ index = 0, ...o }: Props) {
           <div className="flex h-full items-center justify-center font-display text-7xl font-extrabold text-primary/30">{o.name.charAt(0)}</div>
         )}
         <CategoryChip category={o.category} className="absolute left-4 top-4 shadow-sm" />
+        {upvotes > 0 && (
+          <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-card px-3 py-1 text-sm font-semibold shadow-sm">
+            <ArrowBigUp aria-hidden className="size-4 fill-current text-primary" />
+            <span className="sr-only">Upvotes: </span>{upvotes}
+          </span>
+        )}
       </div>
 
       <div className="relative isolate flex flex-1 flex-col gap-4 p-6" style={fillStyle}>

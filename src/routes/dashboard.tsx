@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { ShareLink } from "@/components/ShareLink";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { CATEGORIES } from "@/lib/nonprofits";
@@ -79,6 +80,7 @@ function Dashboard() {
         </div>
         {orgId && <Button asChild variant="outline"><Link to="/nonprofits/$id" params={{ id: orgId }}>View public page</Link></Button>}
       </div>
+      {orgId && <ShareLink nonprofitId={orgId} name={form.name || "my nonprofit"} />}
       <form onSubmit={save} className="mt-8 space-y-5">
         <div><Label htmlFor="name">Nonprofit name</Label><Input id="name" required maxLength={100} value={form.name} onChange={set("name")} /></div>
         <div><Label htmlFor="tagline">One-line mission</Label><Input id="tagline" required maxLength={160} value={form.tagline} onChange={set("tagline")} /></div>

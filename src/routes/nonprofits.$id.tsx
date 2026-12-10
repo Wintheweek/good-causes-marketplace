@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import { UpvoteButton } from "@/components/UpvoteButton";
 import { CategoryChip } from "@/components/NonprofitCard";
 import { nonprofitQuery } from "@/lib/nonprofits";
 import { dollarsToCents, formatUsd, progressPercent } from "@/lib/donation-rules";
@@ -45,6 +47,7 @@ function NonprofitPage() {
   const org = data.org!;
   const [amount, setAmount] = useState("25");
   const [donorName, setDonorName] = useState("");
+  const [anonymous, setAnonymous] = useState(false);
   const [message, setMessage] = useState("");
   const [checkoutKey, setCheckoutKey] = useState<number | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -56,7 +59,7 @@ function NonprofitPage() {
       data: {
         nonprofitId: org.id,
         amountInCents: cents ?? 0,
-        ...(donorName.trim() && { donorName: donorName.trim() }),
+        ...(!anonymous && donorName.trim() && { donorName: donorName.trim() }),
         ...(message.trim() && { message: message.trim() }),
         returnUrl: `${window.location.origin}/donate/thanks?org=${org.id}&session_id={CHECKOUT_SESSION_ID}`,
         environment: getStripeEnvironment(),
@@ -76,6 +79,7 @@ function NonprofitPage() {
         <h1 className="mt-4 text-4xl md:text-6xl">{org.name}</h1>
         {org.location && <p className="mt-3 text-muted-foreground">{org.location}</p>}
         <p className="mt-5 max-w-[40rem] text-xl leading-relaxed text-foreground/85">{org.tagline}</p>
+        <div className="mt-6"><UpvoteButton nonprofitId={org.id} /></div>
         <div className="mt-8 max-w-[65ch] whitespace-pre-line text-[1.05rem] leading-[1.75]">{org.description}</div>
         {org.website && (
           <Button asChild variant="outline" className="mt-8">
@@ -127,13 +131,29 @@ function NonprofitPage() {
                 <Input id="amt" inputMode="decimal" className="h-11 pl-7 text-base" value={amount} onChange={(e) => setAmount(e.target.value)} />
               </div>
             </div>
-            <details className="group rounded-xl border border-border px-4 py-3">
-              <summary className="cursor-pointer text-sm font-medium">Add your name or a note (optional)</summary>
-              <div className="mt-4 space-y-4">
-                <div><Label htmlFor="dn">Your name</Label><Input id="dn" maxLength={80} value={donorName} onChange={(e) => setDonorName(e.target.value)} placeholder="Shown as Anonymous if blank" /></div>
-                <div><Label htmlFor="msg">Message</Label><Textarea id="msg" maxLength={280} value={message} onChange={(e) => setMessage(e.target.value)} /></div>
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="dn">Your name</Label>
+                <Input
+                  id="dn"
+                  maxLength={80}
+                  autoComplete="name"
+                  disabled={anonymous}
+                  className="mt-1.5 h-11 text-base"
+                  value={anonymous ? "" : donorName}
+                  onChange={(e) => setDonorName(e.target.value)}
+                  placeholder={anonymous ? "Your name will show as Anonymous" : "How should we credit you?"}
+                />
+                <div className="mt-3 flex items-center gap-3">
+                  <Checkbox id="anon" className="size-6 rounded-md" checked={anonymous} onCheckedChange={(v) => setAnonymous(v === true)} />
+                  <Label htmlFor="anon" className="cursor-pointer text-base font-normal">Give anonymously</Label>
+                </div>
               </div>
-            </details>
+              <div>
+                <Label htmlFor="msg">Add a note</Label>
+                <Textarea id="msg" maxLength={280} rows={3} className="mt-1.5 text-base" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Words of support for the team (optional)" />
+              </div>
+            </div>
             {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
             <Button type="submit" size="lg" variant="sun" className="h-14 w-full text-lg">Donate {cents ? formatUsd(cents) : ""}</Button>
             <p className="text-center text-xs text-muted-foreground">Secure checkout by Stripe. You'll get a receipt by email.</p>
