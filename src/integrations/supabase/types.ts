@@ -56,33 +56,6 @@ export type Database = {
           },
         ]
       }
-      nonprofit_upvotes: {
-        Row: {
-          created_at: string
-          nonprofit_id: string
-          user_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string
-          nonprofit_id: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          nonprofit_id?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "nonprofit_upvotes_nonprofit_id_fkey"
-            columns: ["nonprofit_id"]
-            isOneToOne: false
-            referencedRelation: "nonprofits"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       nonprofits: {
         Row: {
           category: string
