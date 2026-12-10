@@ -14,7 +14,97 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      donations: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          donor_name: string
+          environment: string
+          id: string
+          message: string | null
+          nonprofit_id: string
+          stripe_session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents: number
+          created_at?: string
+          donor_name?: string
+          environment?: string
+          id?: string
+          message?: string | null
+          nonprofit_id: string
+          stripe_session_id: string
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          donor_name?: string
+          environment?: string
+          id?: string
+          message?: string | null
+          nonprofit_id?: string
+          stripe_session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "donations_nonprofit_id_fkey"
+            columns: ["nonprofit_id"]
+            isOneToOne: false
+            referencedRelation: "nonprofits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      nonprofits: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          donor_count: number
+          goal_cents: number
+          id: string
+          image_url: string | null
+          location: string
+          name: string
+          owner_id: string
+          raised_cents: number
+          tagline: string
+          website: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          created_at?: string
+          description?: string
+          donor_count?: number
+          goal_cents?: number
+          id?: string
+          image_url?: string | null
+          location?: string
+          name: string
+          owner_id: string
+          raised_cents?: number
+          tagline?: string
+          website?: string | null
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          donor_count?: number
+          goal_cents?: number
+          id?: string
+          image_url?: string | null
+          location?: string
+          name?: string
+          owner_id?: string
+          raised_cents?: number
+          tagline?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

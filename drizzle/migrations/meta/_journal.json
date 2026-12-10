@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796945307108,
+      "tag": "0000_create_nonprofits_donations",
+      "breakpoints": true
+    }
+  ]
 }
