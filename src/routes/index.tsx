@@ -56,7 +56,7 @@ function Home() {
     <main>
       <section className="mx-auto grid max-w-6xl items-end gap-12 px-6 pb-16 pt-14 md:grid-cols-[1.35fr_1fr] md:pb-24 md:pt-20">
         <div>
-          <h1 className="text-5xl md:text-7xl">Back the people doing the work.</h1>
+          <h1 className="font-hero text-4xl leading-[1.08] tracking-[-0.035em] sm:text-5xl md:text-6xl">Back the people doing the work.</h1>
           <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-foreground/80">
             Nonprofits tell you what they need and how much. You pick who to fund and give directly. Every tile fills up as donations arrive.
           </p>

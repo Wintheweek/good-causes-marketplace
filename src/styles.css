@@ -25,6 +25,7 @@
 @theme inline {
   --font-sans: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Bricolage Grotesque', 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-hero: 'Unbounded', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
   --color-sun: var(--sun);
   --color-sun-soft: var(--sun-soft);
   --color-sun-foreground: var(--sun-foreground);
