@@ -1,34 +1,69 @@
 import { Link } from "@tanstack/react-router";
-import { Progress } from "@/components/ui/progress";
+import type { CSSProperties } from "react";
 import { formatUsd, progressPercent } from "@/lib/donation-rules";
 
 type Props = {
   id: string; name: string; tagline: string; category: string; location: string;
   image_url: string | null; goal_cents: number; raised_cents: number; donor_count: number;
+  /** Position in the grid, used to stagger the one-time fill animation. */
+  index?: number;
 };
 
-export function NonprofitCard(o: Props) {
+const CATEGORY_COLOR: Record<string, string> = {
+  Community: "oklch(0.47 0.24 270)",
+  Education: "oklch(0.62 0.16 235)",
+  Environment: "oklch(0.58 0.16 150)",
+  Health: "oklch(0.62 0.21 20)",
+  Hunger: "oklch(0.68 0.17 55)",
+  Animals: "oklch(0.55 0.2 305)",
+  Arts: "oklch(0.64 0.21 350)",
+  Housing: "oklch(0.58 0.11 195)",
+};
+
+export function categoryColor(category: string): string {
+  return CATEGORY_COLOR[category] ?? "oklch(0.47 0.24 270)";
+}
+
+export function CategoryChip({ category, className = "" }: { category: string; className?: string }) {
   return (
-    <Link to="/nonprofits/$id" params={{ id: o.id }} className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-lg">
-      <div className="aspect-[16/10] overflow-hidden bg-secondary">
+    <span className={`inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-sm font-medium text-foreground ${className}`}>
+      <span aria-hidden className="size-2.5 rounded-full" style={{ backgroundColor: categoryColor(category) }} />
+      {category}
+    </span>
+  );
+}
+
+export function NonprofitCard({ index = 0, ...o }: Props) {
+  const pct = progressPercent(o.raised_cents, o.goal_cents);
+  const fillStyle = { "--fill": pct, "--fill-delay": `${Math.min(index, 8) * 70}ms` } as CSSProperties;
+
+  return (
+    <Link
+      to="/nonprofits/$id"
+      params={{ id: o.id }}
+      className="group flex flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card transition-colors hover:border-primary"
+    >
+      <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
         {o.image_url ? (
-          <img src={o.image_url} alt={o.name} loading="lazy" className="h-full w-full object-cover transition-transform group-hover:scale-105" />
+          <img src={o.image_url} alt={o.name} loading="lazy" className="h-full w-full object-cover" />
         ) : (
-          <div className="flex h-full items-center justify-center font-serif text-5xl text-primary/40">{o.name.charAt(0)}</div>
+          <div className="flex h-full items-center justify-center font-display text-7xl font-extrabold text-primary/30">{o.name.charAt(0)}</div>
         )}
+        <CategoryChip category={o.category} className="absolute left-4 top-4 shadow-sm" />
       </div>
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-accent">
-          <span>{o.category}</span>{o.location && <span className="text-muted-foreground">· {o.location}</span>}
+
+      <div className="relative isolate flex flex-1 flex-col gap-4 p-6" style={fillStyle}>
+        <div aria-hidden className="fill-layer -z-10 bg-sun-soft" />
+        <div>
+          <h3 className="font-display text-2xl leading-tight">{o.name}</h3>
+          {o.location && <p className="mt-1 text-sm text-muted-foreground">{o.location}</p>}
         </div>
-        <h3 className="text-xl font-semibold leading-tight">{o.name}</h3>
-        <p className="line-clamp-2 text-sm text-muted-foreground">{o.tagline}</p>
-        <div className="mt-auto space-y-2 pt-2">
-          <Progress value={progressPercent(o.raised_cents, o.goal_cents)} />
-          <div className="flex justify-between text-sm">
-            <span className="font-semibold">{formatUsd(o.raised_cents)} <span className="font-normal text-muted-foreground">of {formatUsd(o.goal_cents)}</span></span>
-            <span className="text-muted-foreground">{o.donor_count} donors</span>
-          </div>
+        <p className="line-clamp-2 text-[0.95rem] leading-relaxed text-foreground/80">{o.tagline}</p>
+        <div className="mt-auto pt-4">
+          <p className="font-display text-3xl font-extrabold tracking-tight">{formatUsd(o.raised_cents)}</p>
+          <p className="mt-0.5 text-sm text-foreground/75">
+            {pct}% of {formatUsd(o.goal_cents)} goal, {o.donor_count} {o.donor_count === 1 ? "donor" : "donors"}
+          </p>
         </div>
       </div>
     </Link>

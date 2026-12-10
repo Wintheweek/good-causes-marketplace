@@ -71,11 +71,11 @@ function Dashboard() {
   if (loading || !user) return null;
 
   return (
-    <main className="mx-auto max-w-2xl px-6 py-12">
+    <main className="mx-auto max-w-2xl px-6 py-12 md:py-16">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-bold text-primary">{orgId ? "Your nonprofit" : "Create your profile"}</h1>
-          {orgId && <p className="mt-1 text-muted-foreground">{formatUsd(raised)} raised so far</p>}
+          <h1 className="text-4xl md:text-5xl">{orgId ? "Your nonprofit" : "Create your profile"}</h1>
+          {orgId && <p className="mt-2 text-lg text-foreground/80"><span className="rounded-md bg-sun-soft px-2 py-0.5 font-semibold text-sun-foreground">{formatUsd(raised)}</span> raised so far</p>}
         </div>
         {orgId && <Button asChild variant="outline"><Link to="/nonprofits/$id" params={{ id: orgId }}>View public page</Link></Button>}
       </div>
@@ -86,7 +86,7 @@ function Dashboard() {
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <Label htmlFor="cat">Cause</Label>
-            <select id="cat" value={form.category} onChange={set("category")} className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm">
+            <select id="cat" value={form.category} onChange={set("category")} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm">
               {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
             </select>
           </div>

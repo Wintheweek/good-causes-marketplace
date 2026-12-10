@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
+import type { CSSProperties } from "react";
 import { z } from "zod";
-import { NonprofitCard } from "@/components/NonprofitCard";
+import { NonprofitCard, categoryColor } from "@/components/NonprofitCard";
 import { Button } from "@/components/ui/button";
 import { CATEGORIES, nonprofitsQuery } from "@/lib/nonprofits";
-import { formatUsd } from "@/lib/donation-rules";
+import { formatUsd, progressPercent } from "@/lib/donation-rules";
 
 export const Route = createFileRoute("/")({
   validateSearch: z.object({ category: z.string().optional() }),
@@ -20,63 +21,102 @@ export const Route = createFileRoute("/")({
     ],
   }),
   component: Home,
-  errorComponent: () => <p className="p-10 text-center">Couldn't load nonprofits. Please refresh.</p>,
-  notFoundComponent: () => <p className="p-10 text-center">Not found.</p>,
+  errorComponent: () => <p className="p-10 text-center">Couldn't load nonprofits. Refresh the page to try again.</p>,
+  notFoundComponent: () => <p className="p-10 text-center">Page not found.</p>,
 });
+
+/** Platform-wide gauge: how much of every listed goal has been raised. */
+function Gauge({ raised, goal }: { raised: number; goal: number }) {
+  const pct = progressPercent(raised, goal);
+  return (
+    <div
+      role="img"
+      aria-label={`${pct}% of all fundraising goals reached`}
+      className="relative isolate aspect-[4/5] overflow-hidden rounded-[2rem] bg-primary"
+      style={{ "--fill": pct } as CSSProperties}
+    >
+      <div className="fill-layer border-t-4 border-sun-soft bg-sun" />
+      {[25, 50, 75].map((tick) => (
+        <div key={tick} aria-hidden className="absolute inset-x-0 border-t border-white/25" style={{ bottom: `${tick}%` }}>
+          <span className="absolute left-4 -translate-y-full pb-1 text-xs font-medium text-white/80">{tick}%</span>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function Home() {
   const { data } = useSuspenseQuery(nonprofitsQuery());
   const { category } = Route.useSearch();
   const list = category ? data.filter((o) => o.category === category) : data;
-  const total = data.reduce((s, o) => s + o.raised_cents, 0);
+  const raised = data.reduce((s, o) => s + o.raised_cents, 0);
+  const goal = data.reduce((s, o) => s + o.goal_cents, 0);
 
   return (
     <main>
-      <section className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-[1.4fr_1fr] md:py-24">
+      <section className="mx-auto grid max-w-6xl items-end gap-12 px-6 pb-16 pt-14 md:grid-cols-[1.35fr_1fr] md:pb-24 md:pt-20">
         <div>
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-accent">A giving marketplace</p>
-          <h1 className="text-5xl font-bold leading-[1.05] text-primary md:text-7xl">Give where it grows.</h1>
-          <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-            Nonprofits share their story. You choose who to back. Every donation goes straight toward a goal you can watch fill up.
+          <h1 className="text-5xl md:text-7xl">Back the people doing the work.</h1>
+          <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-foreground/80">
+            Nonprofits tell you what they need and how much. You pick who to fund and give directly. Every tile fills up as donations arrive.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg"><a href="#browse">Find a cause</a></Button>
             <Button asChild size="lg" variant="outline"><Link to="/auth">List your nonprofit</Link></Button>
           </div>
         </div>
-        <div className="flex flex-col justify-end gap-4 rounded-3xl bg-primary p-8 text-primary-foreground">
-          <div>
-            <div className="font-serif text-5xl font-bold">{formatUsd(total)}</div>
-            <div className="text-primary-foreground/70">raised on GiveCommons</div>
-          </div>
-          <div>
-            <div className="font-serif text-5xl font-bold">{data.length}</div>
-            <div className="text-primary-foreground/70">nonprofits listed</div>
-          </div>
-        </div>
+
+        <figure className="max-w-sm md:max-w-none">
+          <Gauge raised={raised} goal={goal} />
+          <figcaption className="mt-4 text-[0.95rem] leading-relaxed text-foreground/80">
+            {data.length === 0 ? (
+              "No nonprofits are listed yet."
+            ) : (
+              <>
+                <strong className="font-display text-2xl font-extrabold text-foreground">{formatUsd(raised)}</strong>{" "}
+                raised toward {formatUsd(goal)} in goals, across {data.length} {data.length === 1 ? "nonprofit" : "nonprofits"}.
+              </>
+            )}
+          </figcaption>
+        </figure>
       </section>
 
-      <section id="browse" className="mx-auto max-w-6xl px-6 pb-24">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="text-3xl font-bold">Browse nonprofits</h2>
-          <div className="flex flex-wrap gap-2">
-            <Button size="sm" variant={!category ? "default" : "outline"} asChild><Link to="/" search={{}}>All</Link></Button>
+      <section id="browse" className="mx-auto max-w-6xl scroll-mt-6 px-6">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+          <h2 className="text-3xl md:text-4xl">Browse nonprofits</h2>
+          <nav aria-label="Filter by cause" className="flex flex-wrap gap-2">
+            <Link
+              to="/"
+              search={{}}
+              aria-current={!category ? "true" : undefined}
+              className="rounded-full border border-input bg-card px-4 py-1.5 text-sm font-medium hover:border-primary aria-[current=true]:border-foreground aria-[current=true]:bg-foreground aria-[current=true]:text-background"
+            >
+              All
+            </Link>
             {CATEGORIES.map((c) => (
-              <Button key={c} size="sm" variant={category === c ? "default" : "outline"} asChild>
-                <Link to="/" search={{ category: c }}>{c}</Link>
-              </Button>
+              <Link
+                key={c}
+                to="/"
+                search={{ category: c }}
+                aria-current={category === c ? "true" : undefined}
+                className="inline-flex items-center gap-2 rounded-full border border-input bg-card px-4 py-1.5 text-sm font-medium hover:border-primary aria-[current=true]:border-foreground aria-[current=true]:bg-foreground aria-[current=true]:text-background"
+              >
+                <span aria-hidden className="size-2.5 rounded-full" style={{ backgroundColor: categoryColor(c) }} />
+                {c}
+              </Link>
             ))}
-          </div>
+          </nav>
         </div>
+
         {list.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-border p-12 text-center">
-            <p className="text-lg">No nonprofits here yet.</p>
-            <p className="mt-1 text-muted-foreground">Run a nonprofit? Be the first to share your story.</p>
+          <div className="rounded-[1.75rem] border-2 border-dashed border-input p-12">
+            <p className="font-display text-2xl font-extrabold">{category ? `No ${category.toLowerCase()} nonprofits yet.` : "No nonprofits yet."}</p>
+            <p className="mt-2 max-w-md text-muted-foreground">Run a nonprofit? Publish your profile and set a goal. It takes a few minutes.</p>
             <Button asChild className="mt-6"><Link to="/auth">List your nonprofit</Link></Button>
           </div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((o) => <NonprofitCard key={o.id} {...o} />)}
+            {list.map((o, i) => <NonprofitCard key={o.id} index={i} {...o} />)}
           </div>
         )}
       </section>

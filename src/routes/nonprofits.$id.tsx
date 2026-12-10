@@ -1,13 +1,13 @@
 import { createFileRoute, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, type CSSProperties } from "react";
 import { EmbeddedCheckout, EmbeddedCheckoutProvider } from "@stripe/react-stripe-js";
 import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Progress } from "@/components/ui/progress";
+import { CategoryChip } from "@/components/NonprofitCard";
 import { nonprofitQuery } from "@/lib/nonprofits";
 import { dollarsToCents, formatUsd, progressPercent } from "@/lib/donation-rules";
 import { createDonationCheckout } from "@/lib/donations.functions";
@@ -69,56 +69,70 @@ function NonprofitPage() {
   const options = useMemo(() => ({ fetchClientSecret }), [fetchClientSecret]);
 
   return (
-    <main className="mx-auto grid max-w-6xl gap-10 px-6 py-12 lg:grid-cols-[1.5fr_1fr]">
+    <main className="mx-auto grid max-w-6xl gap-12 px-6 py-10 lg:grid-cols-[1.5fr_1fr] lg:py-14">
       <article>
-        {org.image_url && <img src={org.image_url} alt={org.name} className="mb-8 aspect-[16/9] w-full rounded-3xl object-cover" />}
-        <p className="text-sm font-semibold uppercase tracking-wider text-accent">{org.category}{org.location && ` · ${org.location}`}</p>
-        <h1 className="mt-2 text-4xl font-bold text-primary md:text-5xl">{org.name}</h1>
-        <p className="mt-4 text-xl text-muted-foreground">{org.tagline}</p>
-        <div className="mt-8 whitespace-pre-line leading-relaxed">{org.description}</div>
-        {org.website && <a href={org.website} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block font-medium text-primary underline">Visit website</a>}
+        {org.image_url && <img src={org.image_url} alt={org.name} className="mb-8 aspect-[16/9] w-full rounded-[2rem] object-cover" />}
+        <CategoryChip category={org.category} className="border border-border" />
+        <h1 className="mt-4 text-4xl md:text-6xl">{org.name}</h1>
+        {org.location && <p className="mt-3 text-muted-foreground">{org.location}</p>}
+        <p className="mt-5 max-w-[40rem] text-xl leading-relaxed text-foreground/85">{org.tagline}</p>
+        <div className="mt-8 max-w-[65ch] whitespace-pre-line text-[1.05rem] leading-[1.75]">{org.description}</div>
+        {org.website && (
+          <Button asChild variant="outline" className="mt-8">
+            <a href={org.website} target="_blank" rel="noopener noreferrer">Visit website</a>
+          </Button>
+        )}
 
-        <h2 className="mt-12 text-2xl font-bold">Recent supporters</h2>
+        <h2 className="mt-16 text-2xl md:text-3xl">Recent supporters</h2>
         {data.donations.length === 0 ? (
-          <p className="mt-3 text-muted-foreground">No donations yet — be the first.</p>
+          <p className="mt-3 text-muted-foreground">No donations yet. Yours could be the first.</p>
         ) : (
-          <ul className="mt-4 divide-y divide-border">
+          <ul className="mt-4 max-w-[40rem] divide-y divide-border border-y border-border">
             {data.donations.map((d) => (
-              <li key={d.id} className="py-3">
-                <div className="flex justify-between"><span className="font-medium">{d.donor_name}</span><span className="font-semibold">{formatUsd(d.amount_cents)}</span></div>
-                {d.message && <p className="text-sm text-muted-foreground">“{d.message}”</p>}
+              <li key={d.id} className="py-4">
+                <div className="flex items-baseline justify-between gap-4"><span className="font-semibold">{d.donor_name}</span><span className="font-display text-lg font-extrabold">{formatUsd(d.amount_cents)}</span></div>
+                {d.message && <p className="mt-1 text-[0.95rem] text-muted-foreground">“{d.message}”</p>}
               </li>
             ))}
           </ul>
         )}
       </article>
 
-      <aside className="h-fit rounded-3xl border border-border bg-card p-6 lg:sticky lg:top-6">
-        <div className="font-serif text-4xl font-bold">{formatUsd(org.raised_cents)}</div>
-        <div className="text-muted-foreground">raised of {formatUsd(org.goal_cents)} goal · {org.donor_count} donors</div>
-        <Progress className="mt-4" value={progressPercent(org.raised_cents, org.goal_cents)} />
+      <aside className="h-fit overflow-hidden rounded-[2rem] border border-border bg-card lg:sticky lg:top-6">
+        <div className="relative isolate bg-primary p-6 text-primary-foreground" style={{ "--fill": progressPercent(org.raised_cents, org.goal_cents) } as CSSProperties}>
+          <div aria-hidden className="fill-layer -z-10 border-t-4 border-sun-soft bg-sun" />
+          <div className="rounded-xl bg-card p-4 text-card-foreground">
+            <div className="font-display text-4xl font-extrabold tracking-tight">{formatUsd(org.raised_cents)}</div>
+            <div className="mt-1 text-sm text-muted-foreground">raised of {formatUsd(org.goal_cents)} goal, from {org.donor_count} {org.donor_count === 1 ? "donor" : "donors"}</div>
+          </div>
+          <p className="mt-3">
+            <span className="inline-block rounded-md bg-sun px-2 py-0.5 text-sm font-semibold text-sun-foreground">{progressPercent(org.raised_cents, org.goal_cents)}% funded</span>
+          </p>
+        </div>
+        <div className="p-6">
 
         {checkoutKey === null ? (
-          <form className="mt-6 space-y-4" onSubmit={(e) => { e.preventDefault(); setErr(null); if (!cents) { setErr("Enter an amount between $1 and $100,000."); return; } try { getStripeEnvironment(); setCheckoutKey(Date.now()); } catch (x) { setErr((x as Error).message); } }}>
+          <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setErr(null); if (!cents) { setErr("Enter an amount between $1 and $100,000."); return; } try { getStripeEnvironment(); setCheckoutKey(Date.now()); } catch (x) { setErr((x as Error).message); } }}>
             <div className="grid grid-cols-4 gap-2">
               {PRESETS.map((p) => (
-                <Button key={p} type="button" variant={amount === String(p) ? "default" : "outline"} onClick={() => setAmount(String(p))}>${p}</Button>
+                <Button key={p} type="button" size="lg" variant={amount === String(p) ? "default" : "outline"} aria-pressed={amount === String(p)} onClick={() => setAmount(String(p))}>${p}</Button>
               ))}
             </div>
             <div><Label htmlFor="amt">Amount (USD)</Label><Input id="amt" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} /></div>
             <div><Label htmlFor="dn">Your name (optional)</Label><Input id="dn" maxLength={80} value={donorName} onChange={(e) => setDonorName(e.target.value)} placeholder="Shown as Anonymous if blank" /></div>
             <div><Label htmlFor="msg">Message (optional)</Label><Textarea id="msg" maxLength={280} value={message} onChange={(e) => setMessage(e.target.value)} /></div>
             {err && <p className="text-sm text-destructive">{err}</p>}
-            <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Donate {cents ? formatUsd(cents) : ""}</Button>
+            <Button type="submit" size="lg" variant="sun" className="w-full">Donate {cents ? formatUsd(cents) : ""}</Button>
           </form>
         ) : (
-          <div className="mt-6">
+          <div>
             <EmbeddedCheckoutProvider key={checkoutKey} stripe={getStripe()} options={options}>
               <EmbeddedCheckout />
             </EmbeddedCheckoutProvider>
             <Button variant="ghost" className="mt-3 w-full" onClick={() => setCheckoutKey(null)}>Change amount</Button>
           </div>
         )}
+        </div>
       </aside>
     </main>
   );

@@ -45,19 +45,19 @@ function AuthPage() {
   }
 
   return (
-    <main className="mx-auto max-w-md px-6 py-20">
-      <h1 className="text-4xl font-bold text-primary">{mode === "signup" ? "List your nonprofit" : "Welcome back"}</h1>
-      <p className="mt-2 text-muted-foreground">{mode === "signup" ? "Create an account to publish your profile and start receiving donations." : "Sign in to manage your nonprofit profile."}</p>
+    <main className="mx-auto max-w-md px-6 py-16 md:py-24">
+      <h1 className="text-4xl md:text-5xl">{mode === "signup" ? "List your nonprofit" : "Welcome back"}</h1>
+      <p className="mt-3 text-lg leading-relaxed text-foreground/80">{mode === "signup" ? "Create an account to publish your profile and start receiving donations." : "Sign in to manage your nonprofit profile."}</p>
       {sent ? (
-        <p className="mt-8 rounded-xl bg-secondary p-5">Check your email to confirm your account, then come back and sign in.</p>
+        <p className="mt-8 rounded-2xl border-l-4 border-sun bg-sun-soft p-5 text-sun-foreground">Check your email to confirm your account, then come back and sign in.</p>
       ) : (
-        <form onSubmit={submit} className="mt-8 space-y-4">
+        <form onSubmit={submit} className="mt-8 space-y-5 rounded-[1.75rem] border border-border bg-card p-6">
           <div><Label htmlFor="email">Email</Label><Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
           <div><Label htmlFor="pw">Password</Label><Input id="pw" type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
-          <Button type="submit" className="w-full" disabled={busy}>{mode === "signup" ? "Create account" : "Sign in"}</Button>
+          <Button type="submit" size="lg" className="w-full" disabled={busy}>{mode === "signup" ? "Create account" : "Sign in"}</Button>
         </form>
       )}
-      <button type="button" className="mt-6 text-sm text-primary underline" onClick={() => { setMode(mode === "signup" ? "signin" : "signup"); setSent(false); }}>
+      <button type="button" className="mt-6 text-sm font-medium text-primary underline underline-offset-4" onClick={() => { setMode(mode === "signup" ? "signin" : "signup"); setSent(false); }}>
         {mode === "signup" ? "Already have an account? Sign in" : "New here? Create an account"}
       </button>
     </main>

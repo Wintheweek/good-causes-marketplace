@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 
@@ -20,10 +21,13 @@ export const Route = createFileRoute("/donate/thanks")({
 function Thanks() {
   const { org } = Route.useSearch();
   return (
-    <main className="mx-auto max-w-xl px-6 py-24 text-center">
-      <h1 className="text-5xl font-bold text-primary">Thank you.</h1>
-      <p className="mt-4 text-lg text-muted-foreground">Your donation went through. A receipt is on its way to your email, and the nonprofit's total will update in a moment.</p>
-      <div className="mt-8 flex justify-center gap-3">
+    <main className="mx-auto max-w-xl px-6 py-20 md:py-28">
+      <div aria-hidden className="relative mb-8 size-20 overflow-hidden rounded-[1.4rem] bg-primary">
+        <div className="fill-layer border-t-4 border-sun-soft bg-sun" style={{ "--fill": 100 } as CSSProperties} />
+      </div>
+      <h1 className="text-5xl md:text-6xl">Thank you.</h1>
+      <p className="mt-5 max-w-lg text-lg leading-relaxed text-foreground/80">Your donation went through. A receipt is on its way to your email, and the nonprofit's total will update in a moment.</p>
+      <div className="mt-8 flex flex-wrap gap-3">
         {org && <Button asChild><Link to="/nonprofits/$id" params={{ id: org }}>Back to nonprofit</Link></Button>}
         <Button asChild variant="outline"><Link to="/">Explore more causes</Link></Button>
       </div>

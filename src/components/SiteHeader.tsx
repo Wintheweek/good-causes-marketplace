@@ -3,16 +3,26 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 
+/** A small tile that is half full: the product's idea in one mark. */
+function Mark() {
+  return (
+    <span aria-hidden className="relative block size-8 overflow-hidden rounded-[0.6rem] bg-primary">
+      <span className="absolute inset-x-0 bottom-0 h-[55%] bg-sun" />
+    </span>
+  );
+}
+
 export function SiteHeader() {
   const { user } = useAuth();
   const navigate = useNavigate();
   return (
-    <header className="border-b border-border/70">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-        <Link to="/" className="font-serif text-2xl font-bold text-primary">
-          Give<span className="text-accent">Commons</span>
+    <header className="border-b border-border">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
+        <Link to="/" className="flex items-center gap-2 font-display text-xl font-extrabold sm:gap-2.5 sm:text-2xl tracking-tight">
+          <Mark />
+          GiveCommons
         </Link>
-        <nav className="flex items-center gap-2">
+        <nav className="flex items-center gap-2" aria-label="Main">
           {user ? (
             <>
               <Button asChild variant="ghost"><Link to="/dashboard">My nonprofit</Link></Button>
