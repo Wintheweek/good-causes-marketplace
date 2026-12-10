@@ -32,7 +32,7 @@ function Gauge({ raised, goal }: { raised: number; goal: number }) {
     <div
       role="img"
       aria-label={`${pct}% of all fundraising goals reached`}
-      className="relative isolate aspect-[4/5] overflow-hidden rounded-[2rem] bg-primary"
+      className="relative isolate aspect-[4/5] overflow-hidden rounded-[2rem] bg-foreground"
       style={{ "--fill": pct } as CSSProperties}
     >
       <div className="fill-layer border-t-4 border-sun-soft bg-sun" />
@@ -54,34 +54,39 @@ function Home() {
 
   return (
     <main>
-      <section className="mx-auto grid max-w-6xl items-end gap-12 px-6 pb-16 pt-14 md:grid-cols-[1.35fr_1fr] md:pb-24 md:pt-20">
-        <div>
-          <h1 className="font-hero text-4xl leading-[1.08] tracking-[-0.035em] sm:text-5xl md:text-6xl">Back the people doing the work.</h1>
-          <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-foreground/80">
-            Nonprofits tell you what they need and how much. You pick who to fund and give directly. Every tile fills up as donations arrive.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg"><a href="#browse">Find a cause</a></Button>
-            <Button asChild size="lg" variant="outline"><Link to="/auth">List your nonprofit</Link></Button>
+      <section className="bg-primary text-primary-foreground">
+        <div className="mx-auto grid max-w-6xl items-end gap-12 px-6 pb-16 pt-14 md:grid-cols-[1.35fr_1fr] md:pb-24 md:pt-20">
+          <div>
+            {/* Two layers: white headline in front, the same words offset in ink behind it. */}
+            <h1 className="font-hero text-4xl leading-[1.08] tracking-[-0.035em] text-white [text-shadow:0.055em_0.055em_0_oklch(0.2_0.07_275)] sm:text-5xl md:text-6xl">
+              Back the people doing the work.
+            </h1>
+            <p className="mt-8 max-w-[34rem] text-lg leading-relaxed text-white/85">
+              Nonprofits tell you what they need and how much. You pick who to fund and give directly. Every tile fills up as donations arrive.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 focus-visible:ring-white focus-visible:ring-offset-primary"><a href="#browse">Find a cause</a></Button>
+              <Button asChild size="lg" variant="outline" className="border-white/60 bg-transparent text-white hover:border-white hover:bg-white/10 hover:text-white focus-visible:ring-white focus-visible:ring-offset-primary"><Link to="/auth">List your nonprofit</Link></Button>
+            </div>
           </div>
-        </div>
 
-        <figure className="max-w-sm md:max-w-none">
-          <Gauge raised={raised} goal={goal} />
-          <figcaption className="mt-4 text-[0.95rem] leading-relaxed text-foreground/80">
-            {data.length === 0 ? (
-              "No nonprofits are listed yet."
-            ) : (
-              <>
-                <strong className="font-display text-2xl font-extrabold text-foreground">{formatUsd(raised)}</strong>{" "}
-                raised toward {formatUsd(goal)} in goals, across {data.length} {data.length === 1 ? "nonprofit" : "nonprofits"}.
-              </>
-            )}
-          </figcaption>
-        </figure>
+          <figure className="max-w-sm md:max-w-none">
+            <Gauge raised={raised} goal={goal} />
+            <figcaption className="mt-4 text-[0.95rem] leading-relaxed text-white/85">
+              {data.length === 0 ? (
+                "No nonprofits are listed yet."
+              ) : (
+                <>
+                  <strong className="font-display text-2xl font-extrabold text-white">{formatUsd(raised)}</strong>{" "}
+                  raised toward {formatUsd(goal)} in goals, across {data.length} {data.length === 1 ? "nonprofit" : "nonprofits"}.
+                </>
+              )}
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
-      <section id="browse" className="mx-auto max-w-6xl scroll-mt-6 px-6">
+      <section id="browse" className="mx-auto max-w-6xl scroll-mt-6 px-6 pt-16 md:pt-20">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
           <h2 className="text-3xl md:text-4xl">Browse nonprofits</h2>
           <nav aria-label="Filter by cause" className="flex flex-wrap gap-2">
