@@ -69,7 +69,7 @@ function NonprofitPage() {
   const options = useMemo(() => ({ fetchClientSecret }), [fetchClientSecret]);
 
   return (
-    <main className="mx-auto grid max-w-6xl gap-12 px-6 py-10 lg:grid-cols-[1.5fr_1fr] lg:py-14">
+    <main className="mx-auto grid max-w-6xl gap-12 px-6 pb-28 pt-10 lg:grid-cols-[1.5fr_1fr] lg:py-14">
       <article>
         {org.image_url && <img src={org.image_url} alt={org.name} className="mb-8 aspect-[16/9] w-full rounded-[2rem] object-cover" />}
         <CategoryChip category={org.category} className="border border-border" />
@@ -98,7 +98,7 @@ function NonprofitPage() {
         )}
       </article>
 
-      <aside className="h-fit overflow-hidden rounded-[2rem] border border-border bg-card lg:sticky lg:top-6">
+      <aside id="give" className="order-first h-fit scroll-mt-4 overflow-hidden rounded-[2rem] border border-border bg-card lg:order-none lg:sticky lg:top-6">
         <div className="relative isolate bg-primary p-6 text-primary-foreground" style={{ "--fill": progressPercent(org.raised_cents, org.goal_cents) } as CSSProperties}>
           <div aria-hidden className="fill-layer -z-10 border-t-4 border-sun-soft bg-sun" />
           <div className="rounded-xl bg-card p-4 text-card-foreground">
@@ -110,19 +110,33 @@ function NonprofitPage() {
           </p>
         </div>
         <div className="p-6">
+        <h2 className="text-2xl">Give to {org.name}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Pick an amount, then pay by card. That's all it takes.</p>
 
         {checkoutKey === null ? (
-          <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setErr(null); if (!cents) { setErr("Enter an amount between $1 and $100,000."); return; } try { getStripeEnvironment(); setCheckoutKey(Date.now()); } catch (x) { setErr((x as Error).message); } }}>
+          <form className="mt-5 space-y-5" onSubmit={(e) => { e.preventDefault(); setErr(null); if (!cents) { setErr("Enter an amount between $1 and $100,000."); return; } try { getStripeEnvironment(); setCheckoutKey(Date.now()); } catch (x) { setErr((x as Error).message); } }}>
             <div className="grid grid-cols-4 gap-2">
               {PRESETS.map((p) => (
                 <Button key={p} type="button" size="lg" variant={amount === String(p) ? "default" : "outline"} aria-pressed={amount === String(p)} onClick={() => setAmount(String(p))}>${p}</Button>
               ))}
             </div>
-            <div><Label htmlFor="amt">Amount (USD)</Label><Input id="amt" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} /></div>
-            <div><Label htmlFor="dn">Your name (optional)</Label><Input id="dn" maxLength={80} value={donorName} onChange={(e) => setDonorName(e.target.value)} placeholder="Shown as Anonymous if blank" /></div>
-            <div><Label htmlFor="msg">Message (optional)</Label><Textarea id="msg" maxLength={280} value={message} onChange={(e) => setMessage(e.target.value)} /></div>
-            {err && <p className="text-sm text-destructive">{err}</p>}
-            <Button type="submit" size="lg" variant="sun" className="w-full">Donate {cents ? formatUsd(cents) : ""}</Button>
+            <div>
+              <Label htmlFor="amt">Or enter another amount</Label>
+              <div className="relative mt-1.5">
+                <span aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+                <Input id="amt" inputMode="decimal" className="h-11 pl-7 text-base" value={amount} onChange={(e) => setAmount(e.target.value)} />
+              </div>
+            </div>
+            <details className="group rounded-xl border border-border px-4 py-3">
+              <summary className="cursor-pointer text-sm font-medium">Add your name or a note (optional)</summary>
+              <div className="mt-4 space-y-4">
+                <div><Label htmlFor="dn">Your name</Label><Input id="dn" maxLength={80} value={donorName} onChange={(e) => setDonorName(e.target.value)} placeholder="Shown as Anonymous if blank" /></div>
+                <div><Label htmlFor="msg">Message</Label><Textarea id="msg" maxLength={280} value={message} onChange={(e) => setMessage(e.target.value)} /></div>
+              </div>
+            </details>
+            {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
+            <Button type="submit" size="lg" variant="sun" className="h-14 w-full text-lg">Donate {cents ? formatUsd(cents) : ""}</Button>
+            <p className="text-center text-xs text-muted-foreground">Secure checkout by Stripe. You'll get a receipt by email.</p>
           </form>
         ) : (
           <div>
@@ -134,6 +148,11 @@ function NonprofitPage() {
         )}
         </div>
       </aside>
+
+      {/* Phone only: a Donate button that stays on screen while reading the story. */}
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-background/95 p-3 backdrop-blur lg:hidden">
+        <Button asChild size="lg" variant="sun" className="h-12 w-full text-base"><a href="#give">Donate to {org.name}</a></Button>
+      </div>
     </main>
   );
 }

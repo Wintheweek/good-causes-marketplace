@@ -86,7 +86,26 @@ function Home() {
         </div>
       </section>
 
-      <section id="browse" className="mx-auto max-w-6xl scroll-mt-6 px-6 pt-16 md:pt-20">
+      <section aria-labelledby="how-giving-works" className="mx-auto max-w-6xl px-6 pt-14 md:pt-16">
+        <h2 id="how-giving-works" className="text-2xl md:text-3xl">Giving takes three steps</h2>
+        <ol className="mt-6 grid gap-4 sm:grid-cols-3">
+          {[
+            ["Pick a cause", "Browse below and open a nonprofit that speaks to you."],
+            ["Choose an amount", "Tap $10, $25, $50 or $100, or type your own."],
+            ["Pay by card", "Check out securely and get a receipt by email."],
+          ].map(([title, text], i) => (
+            <li key={title} className="flex gap-4 rounded-[1.25rem] border border-border bg-card p-5">
+              <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-sun font-display text-lg font-extrabold text-sun-foreground">{i + 1}</span>
+              <div>
+                <p className="font-display text-lg font-extrabold leading-tight">{title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-foreground/75">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="browse" className="mx-auto max-w-6xl scroll-mt-6 px-6 pt-14 md:pt-16">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
           <h2 className="text-3xl md:text-4xl">Browse nonprofits</h2>
           <nav aria-label="Filter by cause" className="flex flex-wrap gap-2">

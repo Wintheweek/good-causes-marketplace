@@ -59,11 +59,14 @@ export function NonprofitCard({ index = 0, ...o }: Props) {
           {o.location && <p className="mt-1 text-sm text-muted-foreground">{o.location}</p>}
         </div>
         <p className="line-clamp-2 text-[0.95rem] leading-relaxed text-foreground/80">{o.tagline}</p>
-        <div className="mt-auto pt-4">
-          <p className="font-display text-3xl font-extrabold tracking-tight">{formatUsd(o.raised_cents)}</p>
-          <p className="mt-0.5 text-sm text-foreground/75">
-            {pct}% of {formatUsd(o.goal_cents)} goal, {o.donor_count} {o.donor_count === 1 ? "donor" : "donors"}
-          </p>
+        <div className="mt-auto flex items-end justify-between gap-3 pt-4">
+          <div>
+            <p className="font-display text-3xl font-extrabold tracking-tight">{formatUsd(o.raised_cents)}</p>
+            <p className="mt-0.5 text-sm text-foreground/75">
+              {pct}% of {formatUsd(o.goal_cents)} goal, {o.donor_count} {o.donor_count === 1 ? "donor" : "donors"}
+            </p>
+          </div>
+          <span className="shrink-0 rounded-xl bg-sun px-4 py-2 text-sm font-semibold text-sun-foreground group-hover:brightness-95">Donate</span>
         </div>
       </div>
     </Link>
