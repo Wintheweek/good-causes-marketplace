@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Illustration of a community pantry with shelves of food and crates of fresh produce">
+  <rect width="1600" height="1000" fill="#e4e8f7"/>
+  <circle cx="1280" cy="230" r="130" fill="#ffc93c"/>
+  <circle cx="1280" cy="230" r="190" fill="#ffc93c" opacity=".25"/>
+
+  <!-- back shelving -->
+  <rect x="110" y="170" width="1000" height="520" rx="24" fill="#c9d0ee"/>
+  <rect x="140" y="200" width="940" height="22" rx="8" fill="#13163a"/>
+  <rect x="140" y="400" width="940" height="22" rx="8" fill="#13163a"/>
+  <rect x="140" y="600" width="940" height="22" rx="8" fill="#13163a"/>
+
+  <!-- top shelf: cans and jars -->
+  <g>
+    <rect x="170" y="130" width="70" height="70" rx="10" fill="#3a35e8"/>
+    <rect x="250" y="120" width="70" height="80" rx="10" fill="#ff6b57"/>
+    <rect x="330" y="140" width="70" height="60" rx="10" fill="#3a35e8"/>
+    <rect x="430" y="110" width="90" height="90" rx="16" fill="#ffc93c"/>
+    <rect x="450" y="92" width="50" height="22" rx="6" fill="#13163a"/>
+    <rect x="550" y="125" width="70" height="75" rx="10" fill="#3fae7a"/>
+    <rect x="630" y="135" width="70" height="65" rx="10" fill="#ff6b57"/>
+    <rect x="730" y="110" width="90" height="90" rx="16" fill="#ffc93c"/>
+    <rect x="750" y="92" width="50" height="22" rx="6" fill="#13163a"/>
+    <rect x="850" y="130" width="70" height="70" rx="10" fill="#3a35e8"/>
+    <rect x="930" y="120" width="70" height="80" rx="10" fill="#3fae7a"/>
+    <rect x="1010" y="140" width="50" height="60" rx="10" fill="#ff6b57"/>
+  </g>
+
+  <!-- middle shelf: bread and boxes -->
+  <g>
+    <rect x="170" y="320" width="150" height="80" rx="40" fill="#d99a4e"/>
+    <rect x="340" y="310" width="130" height="90" rx="12" fill="#ffffff"/>
+    <rect x="340" y="340" width="130" height="16" fill="#3a35e8"/>
+    <rect x="490" y="300" width="130" height="100" rx="12" fill="#ffffff"/>
+    <rect x="490" y="338" width="130" height="16" fill="#ff6b57"/>
+    <rect x="640" y="320" width="150" height="80" rx="40" fill="#d99a4e"/>
+    <rect x="810" y="305" width="120" height="95" rx="12" fill="#ffffff"/>
+    <rect x="810" y="338" width="120" height="16" fill="#3fae7a"/>
+    <rect x="950" y="320" width="120" height="80" rx="12" fill="#ffc93c"/>
+  </g>
+
+  <!-- bottom shelf: bags of rice and beans -->
+  <g>
+    <rect x="170" y="500" width="110" height="100" rx="14" fill="#f2e6cf"/>
+    <rect x="300" y="490" width="110" height="110" rx="14" fill="#f2e6cf"/>
+    <rect x="430" y="510" width="110" height="90" rx="14" fill="#a3472f"/>
+    <rect x="560" y="495" width="110" height="105" rx="14" fill="#a3472f"/>
+    <rect x="690" y="505" width="110" height="95" rx="14" fill="#3fae7a"/>
+    <rect x="820" y="490" width="110" height="110" rx="14" fill="#f2e6cf"/>
+    <rect x="950" y="510" width="110" height="90" rx="14" fill="#ffc93c"/>
+  </g>
+
+  <!-- counter -->
+  <rect x="0" y="720" width="1600" height="280" fill="#13163a"/>
+  <rect x="0" y="720" width="1600" height="26" fill="#3a35e8"/>
+
+  <!-- produce crates -->
+  <g>
+    <rect x="180" y="640" width="360" height="200" rx="16" fill="#d99a4e"/>
+    <rect x="200" y="700" width="320" height="16" fill="#b97d36"/>
+    <circle cx="250" cy="630" r="46" fill="#ff8a3c"/><circle cx="330" cy="615" r="46" fill="#ff8a3c"/>
+    <circle cx="410" cy="630" r="46" fill="#ff8a3c"/><circle cx="480" cy="640" r="40" fill="#ff8a3c"/>
+
+    <rect x="620" y="640" width="360" height="200" rx="16" fill="#d99a4e"/>
+    <rect x="640" y="700" width="320" height="16" fill="#b97d36"/>
+    <circle cx="690" cy="630" r="46" fill="#3fae7a"/><circle cx="770" cy="612" r="48" fill="#2f9a68"/>
+    <circle cx="850" cy="630" r="46" fill="#3fae7a"/><circle cx="925" cy="640" r="40" fill="#2f9a68"/>
+
+    <rect x="1060" y="640" width="360" height="200" rx="16" fill="#d99a4e"/>
+    <rect x="1080" y="700" width="320" height="16" fill="#b97d36"/>
+    <circle cx="1130" cy="630" r="46" fill="#ff6b57"/><circle cx="1210" cy="615" r="46" fill="#ff6b57"/>
+    <circle cx="1290" cy="630" r="46" fill="#ff6b57"/><circle cx="1365" cy="640" r="40" fill="#ff6b57"/>
+  </g>
+</svg>
