@@ -200,8 +200,24 @@
     animation-delay: var(--fill-delay, 0ms);
   }
 
+  .fill-bar {
+    width: calc(var(--fill, 0) * 1%);
+    transform-origin: left;
+    animation: bar-grow 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: var(--fill-delay, 0ms);
+  }
+
   .font-display {
     font-family: var(--font-display);
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
@@ -215,7 +231,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fill-layer {
+  .fill-layer,
+  .fill-bar {
     animation: none;
   }
 }

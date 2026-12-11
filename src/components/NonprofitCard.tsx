@@ -61,14 +61,19 @@ export function NonprofitCard({ index = 0, upvotes = 0, ...o }: Props) {
         )}
       </div>
 
-      <div className="relative isolate flex flex-1 flex-col gap-4 p-6" style={fillStyle}>
-        <div aria-hidden className="fill-layer -z-10 bg-sun-soft" />
+      <div className="flex flex-1 flex-col gap-4 p-6 pb-5">
         <div>
           <h3 className="font-display text-2xl leading-tight">{o.name}</h3>
           {o.location && <p className="mt-1 text-sm text-muted-foreground">{o.location}</p>}
         </div>
         <p className="line-clamp-2 text-[0.95rem] leading-relaxed text-foreground/80">{o.tagline}</p>
-        <div className="mt-auto flex items-end justify-between gap-3 pt-4">
+      </div>
+
+      <div className="relative mt-auto bg-sun-soft px-6 pb-6 pt-5" style={fillStyle}>
+        <div aria-hidden className="absolute inset-x-0 top-0 h-2 bg-sun/30">
+          <div className="fill-bar h-full bg-sun" />
+        </div>
+        <div className="flex items-end justify-between gap-3">
           <div>
             <p className="font-display text-3xl font-extrabold tracking-tight">{formatUsd(o.raised_cents)}</p>
             <p className="mt-0.5 text-sm text-foreground/75">
