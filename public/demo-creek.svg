@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Illustration of green hills, trees and a creek under a bright sun">
+  <rect width="1600" height="1000" fill="#dff1f7"/>
+  <circle cx="1250" cy="230" r="120" fill="#ffc93c"/>
+  <circle cx="1250" cy="230" r="175" fill="#ffc93c" opacity=".25"/>
+  <path d="M0 600 Q300 380 640 560 T1300 520 T1600 560 L1600 1000 L0 1000 Z" fill="#7fcf9f"/>
+  <path d="M0 700 Q400 540 800 690 T1600 650 L1600 1000 L0 1000 Z" fill="#3fae7a"/>
+  <path d="M520 1000 Q640 860 780 800 Q900 750 880 690 Q860 650 960 640 L1060 700 Q1000 760 920 800 Q820 860 760 1000 Z" fill="#7cc4ec"/>
+  <path d="M600 1000 Q700 890 820 840" stroke="#dff1f7" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>
+  <!-- trees -->
+  <g>
+    <rect x="196" y="560" width="26" height="150" fill="#6b4a2f"/><circle cx="209" cy="520" r="95" fill="#2f9a68"/><circle cx="150" cy="570" r="62" fill="#3fae7a"/><circle cx="270" cy="575" r="60" fill="#3fae7a"/>
+    <rect x="1130" y="590" width="24" height="140" fill="#6b4a2f"/><circle cx="1142" cy="550" r="85" fill="#2f9a68"/><circle cx="1085" cy="600" r="55" fill="#3fae7a"/><circle cx="1200" cy="600" r="55" fill="#3fae7a"/>
+    <rect x="1350" y="640" width="20" height="110" fill="#6b4a2f"/><circle cx="1360" cy="610" r="64" fill="#3fae7a"/>
+  </g>
+  <!-- volunteers as simple shapes -->
+  <g>
+    <circle cx="420" cy="760" r="22" fill="#13163a"/><rect x="398" y="782" width="44" height="76" rx="14" fill="#3a35e8"/>
+    <circle cx="500" cy="790" r="22" fill="#13163a"/><rect x="478" y="812" width="44" height="76" rx="14" fill="#ff6b57"/>
+    <rect x="560" y="800" width="60" height="70" rx="10" fill="#ffffff"/><rect x="560" y="800" width="60" height="16" fill="#3fae7a"/>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Illustration of an open book, a stack of books and a reading lamp">
+  <rect width="1600" height="1000" fill="#e4e8f7"/>
+  <circle cx="1230" cy="260" r="150" fill="#ffc93c" opacity=".3"/>
+  <circle cx="1230" cy="260" r="95" fill="#ffc93c"/>
+  <!-- lamp -->
+  <rect x="1240" y="400" width="14" height="330" fill="#13163a"/>
+  <path d="M1160 410 L1334 410 L1290 330 L1204 330 Z" fill="#3a35e8"/>
+  <ellipse cx="1247" cy="735" rx="90" ry="16" fill="#13163a"/>
+  <!-- desk -->
+  <rect x="0" y="730" width="1600" height="270" fill="#13163a"/>
+  <rect x="0" y="730" width="1600" height="24" fill="#3a35e8"/>
+  <!-- open book -->
+  <path d="M330 520 Q560 470 790 540 L790 730 Q560 670 330 720 Z" fill="#ffffff"/>
+  <path d="M790 540 Q1020 470 1250 520 L1250 720 Q1020 670 790 730 Z" fill="#f4f5fb"/>
+  <path d="M790 540 L790 730" stroke="#c9d0ee" stroke-width="6"/>
+  <g fill="none" stroke="#c9d0ee" stroke-width="8" stroke-linecap="round">
+    <path d="M400 580 Q560 550 720 600"/><path d="M400 620 Q560 590 720 640"/><path d="M400 660 Q560 630 720 680"/>
+    <path d="M860 600 Q1020 550 1180 580"/><path d="M860 640 Q1020 590 1180 620"/>
+  </g>
+  <circle cx="1060" cy="672" r="26" fill="#ff6b57"/>
+  <!-- stack of books -->
+  <rect x="120" y="640" width="260" height="46" rx="8" fill="#3fae7a"/>
+  <rect x="140" y="594" width="230" height="46" rx="8" fill="#ff6b57"/>
+  <rect x="110" y="548" width="250" height="46" rx="8" fill="#ffc93c"/>
+  <rect x="150" y="502" width="210" height="46" rx="8" fill="#3a35e8"/>
+  <!-- floating letters as shapes -->
+  <circle cx="520" cy="330" r="34" fill="#3a35e8"/><rect x="600" y="290" width="64" height="64" rx="12" fill="#ff6b57"/>
+  <path d="M740 360 L790 280 L840 360 Z" fill="#3fae7a"/>
+</svg>

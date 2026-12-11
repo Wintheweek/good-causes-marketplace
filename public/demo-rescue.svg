@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Illustration of a friendly dog with paw prints">
+  <rect width="1600" height="1000" fill="#fbe9e4"/>
+  <circle cx="1280" cy="240" r="130" fill="#ffc93c"/>
+  <rect x="0" y="780" width="1600" height="220" fill="#13163a"/>
+  <rect x="0" y="780" width="1600" height="22" fill="#ff6b57"/>
+  <!-- dog -->
+  <ellipse cx="800" cy="680" rx="250" ry="210" fill="#d99a4e"/>
+  <ellipse cx="560" cy="480" rx="105" ry="190" fill="#a3622a" transform="rotate(18 560 480)"/>
+  <ellipse cx="1040" cy="480" rx="105" ry="190" fill="#a3622a" transform="rotate(-18 1040 480)"/>
+  <circle cx="800" cy="470" r="230" fill="#e8b36b"/>
+  <ellipse cx="800" cy="560" rx="130" ry="100" fill="#fff4e0"/>
+  <circle cx="720" cy="430" r="30" fill="#13163a"/><circle cx="880" cy="430" r="30" fill="#13163a"/>
+  <circle cx="730" cy="420" r="9" fill="#fff"/><circle cx="890" cy="420" r="9" fill="#fff"/>
+  <ellipse cx="800" cy="520" rx="46" ry="34" fill="#13163a"/>
+  <path d="M800 554 L800 600 M800 600 Q760 640 725 610 M800 600 Q840 640 875 610" stroke="#13163a" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M800 610 q0 60 -10 90 q10 22 30 0 q-6 -40 -20 -90z" fill="#ff6b57"/>
+  <!-- paw prints -->
+  <g fill="#ff6b57" opacity=".85">
+    <ellipse cx="220" cy="860" rx="34" ry="28"/><circle cx="180" cy="820" r="12"/><circle cx="212" cy="806" r="12"/><circle cx="246" cy="810" r="12"/><circle cx="270" cy="832" r="12"/>
+    <ellipse cx="1380" cy="900" rx="34" ry="28"/><circle cx="1340" cy="860" r="12"/><circle cx="1372" cy="846" r="12"/><circle cx="1406" cy="850" r="12"/><circle cx="1430" cy="872" r="12"/>
+  </g>
+</svg>

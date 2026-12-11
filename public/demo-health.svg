@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Illustration of a mobile health van with a red cross parked on a street">
+  <rect width="1600" height="1000" fill="#e3f4ee"/>
+  <circle cx="1280" cy="220" r="120" fill="#ffc93c"/>
+  <!-- buildings -->
+  <rect x="100" y="360" width="260" height="400" rx="14" fill="#c9d0ee"/><rect x="400" y="260" width="300" height="500" rx="14" fill="#b4bde6"/><rect x="1180" y="400" width="300" height="360" rx="14" fill="#c9d0ee"/>
+  <g fill="#ffffff"><rect x="140" y="410" width="60" height="60" rx="8"/><rect x="250" y="410" width="60" height="60" rx="8"/><rect x="140" y="520" width="60" height="60" rx="8"/><rect x="250" y="520" width="60" height="60" rx="8"/>
+  <rect x="450" y="320" width="70" height="70" rx="8"/><rect x="580" y="320" width="70" height="70" rx="8"/><rect x="450" y="440" width="70" height="70" rx="8"/><rect x="580" y="440" width="70" height="70" rx="8"/>
+  <rect x="1230" y="450" width="70" height="70" rx="8"/><rect x="1360" y="450" width="70" height="70" rx="8"/></g>
+  <!-- road -->
+  <rect x="0" y="760" width="1600" height="240" fill="#13163a"/>
+  <g fill="#ffc93c"><rect x="80" y="870" width="140" height="14" rx="7"/><rect x="380" y="870" width="140" height="14" rx="7"/><rect x="1080" y="870" width="140" height="14" rx="7"/><rect x="1380" y="870" width="140" height="14" rx="7"/></g>
+  <!-- van -->
+  <rect x="560" y="520" width="520" height="260" rx="30" fill="#ffffff"/>
+  <path d="M1080 600 L1180 600 Q1230 600 1245 650 L1270 780 L1080 780 Z" fill="#ffffff"/>
+  <path d="M1110 620 L1175 620 Q1200 620 1210 650 L1222 700 L1110 700 Z" fill="#b4e0f5"/>
+  <rect x="560" y="680" width="710" height="22" fill="#3a35e8"/>
+  <rect x="780" y="560" width="70" height="26" rx="6" fill="#ff6b57"/>
+  <rect x="802" y="538" width="26" height="70" rx="6" fill="#ff6b57"/>
+  <circle cx="700" cy="790" r="52" fill="#13163a"/><circle cx="700" cy="790" r="24" fill="#c9d0ee"/>
+  <circle cx="1130" cy="790" r="52" fill="#13163a"/><circle cx="1130" cy="790" r="24" fill="#c9d0ee"/>
+</svg>

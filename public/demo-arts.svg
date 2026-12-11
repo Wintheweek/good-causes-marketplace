@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Illustration of a paint palette, brushes and music notes">
+  <rect width="1600" height="1000" fill="#f6e4f1"/>
+  <circle cx="1300" cy="240" r="125" fill="#ffc93c"/>
+  <!-- palette -->
+  <path d="M600 330 C380 330 260 520 320 700 C380 880 640 900 760 860 C860 826 800 740 880 720 C980 696 1120 760 1220 640 C1330 500 1160 330 940 320 C800 314 700 330 600 330 Z" fill="#ffffff"/>
+  <circle cx="760" cy="770" r="44" fill="#f6e4f1"/>
+  <circle cx="520" cy="480" r="54" fill="#ff6b57"/><circle cx="680" cy="420" r="54" fill="#ffc93c"/><circle cx="850" cy="410" r="54" fill="#3fae7a"/>
+  <circle cx="1010" cy="450" r="54" fill="#3a35e8"/><circle cx="430" cy="640" r="50" fill="#b04bd0"/>
+  <!-- brushes -->
+  <g transform="rotate(-24 1230 700)">
+    <rect x="1180" y="560" width="30" height="300" rx="14" fill="#d99a4e"/><rect x="1176" y="520" width="38" height="52" rx="6" fill="#c9d0ee"/><path d="M1176 520 Q1195 440 1214 520 Z" fill="#ff6b57"/>
+  </g>
+  <g transform="rotate(8 1340 720)">
+    <rect x="1320" y="580" width="30" height="280" rx="14" fill="#a3622a"/><rect x="1316" y="540" width="38" height="52" rx="6" fill="#c9d0ee"/><path d="M1316 540 Q1335 470 1354 540 Z" fill="#3a35e8"/>
+  </g>
+  <!-- music notes -->
+  <g fill="#13163a">
+    <circle cx="190" cy="360" r="34"/><rect x="214" y="220" width="14" height="140"/><path d="M214 220 Q300 230 300 290 Q260 270 214 280 Z"/>
+    <circle cx="150" cy="640" r="28"/><rect x="170" y="520" width="12" height="120"/>
+  </g>
+</svg>
