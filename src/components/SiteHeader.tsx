@@ -2,6 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
+import { requireOnline } from "@/lib/connectivity";
 
 /** A small tile that is half full: the product's idea in one mark. */
 function Mark() {
@@ -26,7 +27,11 @@ export function SiteHeader() {
           {user ? (
             <>
               <Button asChild variant="ghost"><Link to="/dashboard">My nonprofit</Link></Button>
-              <Button variant="outline" onClick={async () => { await supabase.auth.signOut(); void navigate({ to: "/" }); }}>Sign out</Button>
+              <Button variant="outline" onClick={async () => {
+                if (!requireOnline("sign out")) return;
+                await supabase.auth.signOut();
+                void navigate({ to: "/" });
+              }}>Sign out</Button>
             </>
           ) : (
             <Button asChild><Link to="/auth">List your nonprofit</Link></Button>

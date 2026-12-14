@@ -3,6 +3,7 @@ import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import type { CSSProperties } from "react";
 import { z } from "zod";
 import { NonprofitCard, categoryColor } from "@/components/NonprofitCard";
+import { ConnectionError } from "@/components/ConnectionError";
 import { SearchBar } from "@/components/SearchBar";
 import { SuggestedSection } from "@/components/SuggestedSection";
 import { Button } from "@/components/ui/button";
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/")({
     ],
   }),
   component: Home,
-  errorComponent: () => <p className="p-10 text-center">Couldn't load nonprofits. Refresh the page to try again.</p>,
+  errorComponent: () => <ConnectionError>Couldn't load nonprofits. Refresh the page to try again.</ConnectionError>,
   notFoundComponent: () => <p className="p-10 text-center">Page not found.</p>,
 });
 

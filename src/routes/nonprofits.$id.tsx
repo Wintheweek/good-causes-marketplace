@@ -1,4 +1,4 @@
-import { createFileRoute, notFound, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useCallback, useMemo, useState, type CSSProperties } from "react";
 import { EmbeddedCheckout, EmbeddedCheckoutProvider } from "@stripe/react-stripe-js";
@@ -9,11 +9,13 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { UpvoteButton } from "@/components/UpvoteButton";
+import { ConnectionError } from "@/components/ConnectionError";
 import { CategoryChip } from "@/components/NonprofitCard";
 import { nonprofitQuery } from "@/lib/nonprofits";
 import { dollarsToCents, formatUsd, progressPercent } from "@/lib/donation-rules";
 import { createDonationCheckout } from "@/lib/donations.functions";
 import { getStripe, getStripeEnvironment } from "@/lib/stripe";
+import { requireOnline } from "@/lib/connectivity";
 
 export const Route = createFileRoute("/nonprofits/$id")({
   loader: async ({ context, params }) => {
@@ -36,7 +38,7 @@ export const Route = createFileRoute("/nonprofits/$id")({
   }),
   component: NonprofitPage,
   notFoundComponent: () => <p className="p-16 text-center text-lg">This nonprofit isn't listed.</p>,
-  errorComponent: ({ error }: ErrorComponentProps) => <p className="p-16 text-center">{error instanceof Error ? error.message : "Something went wrong."}</p>,
+  errorComponent: () => <ConnectionError>Couldn't load this nonprofit. Refresh the page to try again.</ConnectionError>,
 });
 
 const PRESETS = [10, 25, 50, 100];
@@ -118,7 +120,13 @@ function NonprofitPage() {
         <p className="mt-1 text-sm text-muted-foreground">Pick an amount, then pay by card. That's all it takes.</p>
 
         {checkoutKey === null ? (
-          <form className="mt-5 space-y-5" onSubmit={(e) => { e.preventDefault(); setErr(null); if (!cents) { setErr("Enter an amount between $1 and $100,000."); return; } try { getStripeEnvironment(); setCheckoutKey(Date.now()); } catch (x) { setErr((x as Error).message); } }}>
+          <form data-online-action="donate" className="mt-5 space-y-5" onSubmit={(e) => {
+            e.preventDefault();
+            setErr(null);
+            if (!requireOnline("donate")) return;
+            if (!cents) { setErr("Enter an amount between $1 and $100,000."); return; }
+            try { getStripeEnvironment(); setCheckoutKey(Date.now()); } catch (x) { setErr((x as Error).message); }
+          }}>
             <div className="grid grid-cols-4 gap-2">
               {PRESETS.map((p) => (
                 <Button key={p} type="button" size="lg" variant={amount === String(p) ? "default" : "outline"} aria-pressed={amount === String(p)} onClick={() => setAmount(String(p))}>${p}</Button>
@@ -170,7 +178,7 @@ function NonprofitPage() {
       </aside>
 
       {/* Phone only: a Donate button that stays on screen while reading the story. */}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-background/95 p-3 backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-background/95 p-3 pb-[calc(0.75rem_+_env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
         <Button asChild size="lg" variant="sun" className="h-12 w-full text-base"><a href="#give">Donate to {org.name}</a></Button>
       </div>
     </main>

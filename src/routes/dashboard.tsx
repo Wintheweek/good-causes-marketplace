@@ -11,6 +11,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { CATEGORIES } from "@/lib/nonprofits";
 import { formatUsd } from "@/lib/donation-rules";
+import { requireOnline } from "@/lib/connectivity";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -53,6 +54,7 @@ function Dashboard() {
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
+    if (!requireOnline("save your profile")) return;
     if (!user) return;
     const goal = Math.round(Number(form.goal) * 100);
     if (!Number.isFinite(goal) || goal < 100) return void toast.error("Enter a fundraising goal of at least $1.");
@@ -81,7 +83,7 @@ function Dashboard() {
         {orgId && <Button asChild variant="outline"><Link to="/nonprofits/$id" params={{ id: orgId }}>View public page</Link></Button>}
       </div>
       {orgId && <ShareLink nonprofitId={orgId} name={form.name || "my nonprofit"} />}
-      <form onSubmit={save} className="mt-8 space-y-5">
+      <form data-online-action="save your profile" onSubmit={save} className="mt-8 space-y-5">
         <div><Label htmlFor="name">Nonprofit name</Label><Input id="name" required maxLength={100} value={form.name} onChange={set("name")} /></div>
         <div><Label htmlFor="tagline">One-line mission</Label><Input id="tagline" required maxLength={160} value={form.tagline} onChange={set("tagline")} /></div>
         <div><Label htmlFor="desc">Your story</Label><Textarea id="desc" rows={8} required value={form.description} onChange={set("description")} placeholder="Who you serve, what donations pay for, the impact so far…" /></div>

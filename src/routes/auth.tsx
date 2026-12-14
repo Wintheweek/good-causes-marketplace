@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
+import { requireOnline } from "@/lib/connectivity";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -30,6 +31,7 @@ function AuthPage() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (!requireOnline(mode === "signup" ? "create an account" : "sign in")) return;
     setBusy(true);
     if (mode === "signup") {
       const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/dashboard` } });
@@ -51,7 +53,7 @@ function AuthPage() {
       {sent ? (
         <p className="mt-8 rounded-2xl border-l-4 border-sun bg-sun-soft p-5 text-sun-foreground">Check your email to confirm your account, then come back and sign in.</p>
       ) : (
-        <form onSubmit={submit} className="mt-8 space-y-5 rounded-[1.75rem] border border-border bg-card p-6">
+        <form data-online-action={mode === "signup" ? "create an account" : "sign in"} onSubmit={submit} className="mt-8 space-y-5 rounded-[1.75rem] border border-border bg-card p-6">
           <div><Label htmlFor="email">Email</Label><Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
           <div><Label htmlFor="pw">Password</Label><Input id="pw" type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
           <Button type="submit" size="lg" className="w-full" disabled={busy}>{mode === "signup" ? "Create account" : "Sign in"}</Button>

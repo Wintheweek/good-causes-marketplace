@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { myUpvotesQuery, setUpvote, upvoteCountsQuery } from "@/lib/upvotes";
+import { requireOnline } from "@/lib/connectivity";
 
 export function UpvoteButton({ nonprofitId }: { nonprofitId: string }) {
   const { user } = useAuth();
@@ -32,6 +33,7 @@ export function UpvoteButton({ nonprofitId }: { nonprofitId: string }) {
         disabled={toggle.isPending}
         className="h-11 gap-1.5 px-4"
         onClick={() => {
+          if (!requireOnline("upvote")) return;
           if (!user) {
             toast("Sign in to upvote a nonprofit.");
             void navigate({ to: "/auth" });

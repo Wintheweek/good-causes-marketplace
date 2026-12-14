@@ -2,6 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import { addRecentSearch } from "@/lib/local-prefs";
+import { requireOnline } from "@/lib/connectivity";
 
 type Props = {
   /** The current search from the URL. */
@@ -20,9 +21,11 @@ export function SearchBar({ query, category, tone = "page", id = "search" }: Pro
   return (
     <form
       role="search"
+      data-online-action="search live nonprofits"
       className="flex w-full max-w-xl gap-2"
       onSubmit={(e) => {
         e.preventDefault();
+        if (!requireOnline("search live nonprofits")) return;
         const clean = term.trim();
         addRecentSearch(clean);
         void navigate({ to: "/", search: { ...(clean && { q: clean }), ...(category && { category }) }, hash: "browse" });
